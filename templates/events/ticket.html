@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Digital ticket · EventHub{% endblock %}
+{% block content %}
+<div class="container page-section">
+  <a class="back-link" href="{% url 'dashboard' %}">← My events</a>
+  <article class="ticket">
+    <header><p class="eyebrow">EVENTHUB DIGITAL TICKET</p><h1>{{ booking.event.title }}</h1></header>
+    <div class="ticket-body">
+      {% if not booking.is_valid %}
+        <p class="state-label">Cancelled · ticket invalid</p>
+      {% elif booking.event.ends_at <= now %}
+        <p class="state-label">Event completed</p>
+      {% else %}
+        <p class="state-label status-published">Registration confirmed</p>
+      {% endif %}
+      <dl class="event-facts">
+        <dt>Attendee</dt><dd>{{ booking.participant.get_full_name|default:booking.participant.username }}</dd>
+        <dt>Date and time</dt><dd>{{ booking.event.starts_at|date:"l, j F Y · H:i T" }}</dd>
+        <dt>Venue</dt><dd>{{ booking.event.venue }}</dd>
+        <dt>Ticket code</dt><dd><code>{{ booking.ticket_code }}</code></dd>
+      </dl>
+      <button class="btn btn-outline-secondary print-button" type="button" data-print hidden>Print ticket</button>
+    </div>
+  </article>
+</div>
+{% endblock %}

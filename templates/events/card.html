@@ -1,0 +1,13 @@
+{% load static %}
+<article class="event-card">
+  <a class="card-image" href="{% url 'event_detail' event.pk %}" tabindex="-1" aria-hidden="true">
+    {% with artwork='img/'|add:event.artwork|add:'.svg' %}<img src="{% static artwork %}" alt="" width="600" height="320" loading="lazy">{% endwith %}
+    <span class="image-tag">{{ event.category }}</span>
+  </a>
+  <div class="card-body">
+    <time class="card-date" datetime="{{ event.starts_at|date:'c' }}">{{ event.starts_at|date:"D, M j · H:i" }}</time>
+    <h3><a href="{% url 'event_detail' event.pk %}">{{ event.title }}</a></h3>
+    <p class="venue"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>{{ event.venue }}</p>
+    <div class="card-meta"><strong>Free</strong><span>{% if not event.registration_open %}Registration closed{% elif event.remaining_seats %}{{ event.remaining_seats }} seats left{% else %}Sold out{% endif %}</span></div>
+  </div>
+</article>

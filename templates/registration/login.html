@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Log in · EventHub{% endblock %}
+{% block content %}
+<div class="container page-section"><section class="panel form-panel">
+  <header class="page-intro"><h1>Welcome back</h1><p>Log in to your EventHub account.</p></header>
+  <form method="post">{% csrf_token %}{% include "registration/fields.html" %}
+    <input type="hidden" name="next" value="{{ next }}">
+    <button class="btn btn-primary w-100">Log in</button>
+  </form>
+  <p class="mt-4 mb-0">New to EventHub? <a href="{% url 'signup' %}">Create an account</a></p>
+</section></div>
+{% endblock %}

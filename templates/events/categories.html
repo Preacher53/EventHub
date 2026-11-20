@@ -1,0 +1,6 @@
+<div class="category-list">
+  <a class="category-chip{% if not selected_category %} selected{% endif %}" href="{% url 'browse' %}{% if query %}?q={{ query|urlencode }}{% endif %}">All events</a>
+  {% for category in categories %}
+  <a class="category-chip{% if selected_category == category.slug %} selected{% endif %}" href="{% url 'browse' %}?category={{ category.slug|urlencode }}{% if query %}&amp;q={{ query|urlencode }}{% endif %}">{{ category.name }}</a>
+  {% endfor %}
+</div>

@@ -1,0 +1,7 @@
+<form class="search-form" method="get" action="{% url 'browse' %}" role="search" aria-label="Event search">
+  <label class="visually-hidden" for="event-search">Search events</label>
+  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+  <input id="event-search" class="form-control" type="search" name="q" value="{{ query }}" placeholder="Search events, topics or venues" maxlength="120">
+  {% if selected_category %}<input type="hidden" name="category" value="{{ selected_category }}">{% endif %}
+  <button class="btn btn-primary" type="submit">Search events</button>
+</form>

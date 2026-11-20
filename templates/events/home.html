@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<div class="container">
+  <section class="hero">
+    <div class="hero-content">
+      <div class="eyebrow"><span></span> UNIVERSITY EVENTS</div>
+      <h1>Make campus<br>your <em>next move.</em></h1>
+      <p>Find the talks, workshops and meetups that make university life yours.</p>
+      {% include "events/search.html" %}
+    </div>
+    <img class="hero-art" src="{% static 'img/hero.svg' %}" alt="">
+  </section>
+  <section class="content-section" aria-labelledby="upcoming-title">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+      <div><p class="section-kicker">ON CAMPUS</p><h2 id="upcoming-title">Upcoming events</h2></div>
+      <a class="section-link" href="{% url 'browse' %}">View all events <span aria-hidden="true">→</span></a>
+    </div>
+    {% if categories %}{% include "events/categories.html" %}{% endif %}
+    <div class="event-grid">
+      {% for event in events %}{% include "events/card.html" %}{% empty %}<p class="empty-state">There are no upcoming events yet.</p>{% endfor %}
+    </div>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{% if editing %}Edit event{% else %}Create event{% endif %} · EventHub{% endblock %}
+{% block content %}
+<div class="container page-section">
+  <a class="back-link" href="{% url 'organizer' %}">← Organizer dashboard</a>
+  <section class="panel form-panel wide-form">
+    <header class="page-intro"><h1>{% if editing %}Edit event{% else %}Create an event{% endif %}</h1><p>Enter event times in {{ time_zone_label }}.</p></header>
+    <form method="post">{% csrf_token %}{% include "registration/fields.html" %}
+      <button class="btn btn-primary">{% if editing %}Save changes{% else %}Save draft{% endif %}</button>
+    </form>
+  </section>
+</div>
+{% endblock %}
