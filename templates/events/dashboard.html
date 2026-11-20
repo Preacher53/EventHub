@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}My events · EventHub{% endblock %}
+{% block content %}
+<div class="container page-section">
+  <header class="page-intro"><p class="section-kicker">YOUR DASHBOARD</p><h1>My events</h1><p>Manage your reservations and digital tickets.</p></header>
+  <section class="dashboard-section">
+    <h2>Upcoming registrations</h2>
+    {% for booking in upcoming %}{% include "events/booking.html" %}{% empty %}
+    <div class="empty-state">You have no upcoming registrations. <a href="{% url 'browse' %}">Explore events</a></div>
+    {% endfor %}
+  </section>
+  <section class="dashboard-section">
+    <h2>Registration history</h2>
+    {% for booking in history %}{% include "events/booking.html" %}{% empty %}<div class="empty-state">No past or cancelled registrations yet.</div>{% endfor %}
+  </section>
+</div>
+{% endblock %}

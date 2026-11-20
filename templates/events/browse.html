@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Explore events · EventHub{% endblock %}
+{% block content %}
+<div class="container page-section">
+  <header class="page-intro"><p class="section-kicker">WHAT’S ON</p><h1>Explore events</h1><p>Find something to look forward to on campus.</p></header>
+  {% include "events/search.html" %}
+  {% include "events/categories.html" %}
+  <p class="result-count">{{ events|length }} upcoming event{{ events|length|pluralize }}</p>
+  <div class="event-grid">
+    {% for event in events %}{% include "events/card.html" %}{% empty %}
+    <div class="empty-state"><h2>No matching events</h2><a href="{% url 'browse' %}">Clear search and filters</a></div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

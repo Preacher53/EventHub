@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Organizer dashboard · EventHub{% endblock %}
+{% block content %}
+<div class="container page-section">
+  <header class="page-intro d-flex align-items-start justify-content-between flex-wrap gap-3">
+    <div><p class="section-kicker">ORGANIZER TOOLS</p><h1>Organizer dashboard</h1><p>Manage your events and track attendance.</p></div>
+    <a class="btn btn-primary" href="{% url 'event_create' %}">Create event</a>
+  </header>
+  <div class="stat-grid">
+    <div class="panel"><strong>{{ events|length }}</strong><span>Total events</span></div>
+    <div class="panel"><strong>{{ published_count }}</strong><span>Published events</span></div>
+    <div class="panel"><strong>{{ total_registrations }}</strong><span>Active registrations</span></div>
+  </div>
+  <section class="dashboard-section">
+    <h2>Your events</h2>
+    {% for event in events %}
+      <article class="panel booking-row">
+        <div>
+          <span class="state-label status-{{ event.status }}">{{ event.get_status_display }}</span>
+          <h3>{{ event.title }}</h3>
+          <p>{{ event.starts_at|date:"D, j M Y · H:i" }} · {{ event.registered_count }}/{{ event.capacity }} registered</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-outline-secondary" href="{% url 'participants' event.pk %}">Participants</a>
+          {% if event.status != 'cancelled' %}
+          <a class="btn btn-outline-secondary" href="{% url 'event_edit' event.pk %}">Edit</a>
+          {% if event.status == 'draft' %}
+          <form method="post" action="{% url 'event_status' event.pk 'publish' %}">{% csrf_token %}<button class="btn btn-primary">Publish</button></form>
+          {% endif %}
+          <form method="post" action="{% url 'event_status' event.pk 'cancel' %}" data-confirm="Cancel this event and invalidate its tickets?">{% csrf_token %}<button class="btn btn-outline-danger">Cancel event</button></form>
+          {% endif %}
+        </div>
+      </article>
+    {% empty %}<div class="empty-state">Your events will appear here after you create your first draft.</div>{% endfor %}
+  </section>
+</div>
+{% endblock %}
